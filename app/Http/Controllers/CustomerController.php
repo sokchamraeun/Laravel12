@@ -26,7 +26,17 @@ class CustomerController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required',
             'email' => 'required|email|unique:customers,email',
-            'password' => 'required',
+            'password' => [
+                'required',
+
+                'min:8',              // Minimum 8 characters
+                          // Must have password_confirmation field
+                'regex:/[a-z]/',       // At least one lowercase letter
+                'regex:/[A-Z]/',       // At least one uppercase letter
+                'regex:/[0-9]/',       // At least one number
+                'regex:/[@$!%*#?&]/',  // At least one special character
+            ],
+
             'phone' => 'required|numeric',
         ]);
         if($validator->passes()) {

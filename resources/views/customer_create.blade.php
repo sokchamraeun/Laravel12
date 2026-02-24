@@ -68,45 +68,52 @@
                                         $("#name").removeClass("is-invalid").siblings("p").removeClass("text-danger").text("");
                                     }
 
-                                    if(errors.email) {
-                                        let errorMessage = errors.email[0];
-                                        // Check if it's a duplicate email error
-                                        if(errorMessage.includes("already been taken") ||
-                                        errorMessage.includes("duplicate") ||
-                                        errorMessage.includes("unique")) {
-                                            $("#email").addClass("is-invalid")
-                                                .siblings("p")
-                                                .addClass("text-danger")
-                                                .text("This email is already registered. Please use a different email.");
-                                        } else {
-                                            $("#email").addClass("is-invalid")
-                                                .siblings("p")
-                                                .addClass("text-danger")
-                                                .text(errorMessage);
-                                        }
-                                    }
+                            // Handle email errors with duplicate checking
+                            if(errors.email) {
+                                let errorMessage = Array.isArray(errors.email) ? errors.email[0] : errors.email;
 
-                                    // if(errors.password != null) {
-                                    //     $("#password").addClass("is-invalid").siblings("p").addClass("text-danger").text(errors.password);
-                                    // }else {
-                                    //     $("#password").removeClass("is-invalid").siblings("p").removeClass("text-danger").text("");
-                                    // }
-
-                                if(errors.password) {
-                                    // errors.password could be an array of error messages
-                                    let passwordError = Array.isArray(errors.password) ?
-                                        errors.password[0] : errors.password;
-
-                                    $("#password").addClass("is-invalid")
+                                // Check if it's a duplicate email error
+                                if(errorMessage.includes("already been taken") ||
+                                errorMessage.includes("duplicate") ||
+                                errorMessage.includes("unique")) {
+                                    $("#email").addClass("is-invalid")
                                         .siblings("p")
                                         .addClass("text-danger")
-                                        .text(passwordError);
+                                        .text("This email is already registered. Please use a different email.");
                                 } else {
-                                    $("#password").removeClass("is-invalid")
+                                    $("#email").addClass("is-invalid")
                                         .siblings("p")
-                                        .removeClass("text-danger")
-                                        .text("");
+                                        .addClass("text-danger")
+                                        .text(errorMessage);
                                 }
+                            } else {
+                                $("#email").removeClass("is-invalid")
+                                    .siblings("p")
+                                    .removeClass("text-danger")
+                                    .text("");
+                            }
+
+                                    if(errors.password != null) {
+                                        $("#password").addClass("is-invalid").siblings("p").addClass("text-danger").text(errors.password);
+                                    }else {
+                                        $("#password").removeClass("is-invalid").siblings("p").removeClass("text-danger").text("");
+                                    }
+
+                                // if(errors.password) {
+                                //     // errors.password could be an array of error messages
+                                //     let passwordError = Array.isArray(errors.password) ?
+                                //         errors.password[0] : errors.password;
+
+                                //     $("#password").addClass("is-invalid")
+                                //         .siblings("p")
+                                //         .addClass("text-danger")
+                                //         .text(passwordError);
+                                // } else {
+                                //     $("#password").removeClass("is-invalid")
+                                //         .siblings("p")
+                                //         .removeClass("text-danger")
+                                //         .text("");
+                                // }
 
 
 
