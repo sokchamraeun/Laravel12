@@ -4,8 +4,20 @@
                     <div class="card">
                       <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center">
+                            @if(Session::has('success'))
+                                <div class="alert alert-warning alert-dismissible fade show d-flex align-items-center" role="alert">
+                                    <strong>{{ Session::get('success') }}</strong>
+
+                                    <button type="button"
+                                            class="btn-close ms-auto"
+                                            data-bs-dismiss="alert"
+                                            aria-label="Close">
+                                            <i class="bi bi-x-lg flex justify-content-end"></i>
+                                    </button>
+                                </div>
+                            @endif
                           <h2 class="  mb-0">Customer</h2>
-                          <a class="btn btn-primary  " href="/customer/create"><small class="bg-blue-500 rounded align-items-center">Show More</small></a>
+                          <a class="btn btn-primary d-flex justify-content-center align-items-center" href="/customer/create"><small class="bg-blue-500 rounded align-items-center">New Customer</small></a>
                         </div>
                         <div class="table-responsive">
                           <table class="table table-striped table-hover">

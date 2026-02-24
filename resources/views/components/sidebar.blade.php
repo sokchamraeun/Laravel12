@@ -18,6 +18,10 @@
                 <i class="menu-icon typcn typcn-document-text"></i>
                 <span class="menu-title">Product</span>
               </a>
+              <a class="nav-link" href="/customer">
+                <i class="menu-icon typcn typcn-document-text"></i>
+                <span class="menu-title">Cusomer</span>
+              </a>
             </li>
 
           </ul>

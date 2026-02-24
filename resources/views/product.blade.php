@@ -4,7 +4,15 @@
                     <div class="card">
                       <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center">
-                          <h2 class="  mb-0">Product</h2>
+                            @if (Session::has('success'))
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                <strong>Success!</strong> {{ Session::get('success') }}
+                                <i class="bi bi-x-lg float-end" data-bs-dismiss="alert" aria-label="Close"></i>
+
+                                </div>
+
+                            @endif
+                          <h2 class="mb-0">Product</h2>
                           <a class="btn btn-primary  " href="/product/create"><small class="bg-blue-500 rounded align-items-center">New Create Product</small></a>
                         </div>
                         <div class="table-responsive">
@@ -26,9 +34,9 @@
                                         <td>{{ $Product->id }}</td>
                                         <td>{{ $Product->name }}</td>
                                         <td>{{ $Product->details }}</td>
-                                        <td>{{ $Product->images }}</td>
+                                        <td>{{ $Product->image }}</td>
                                         <td>${{ $Product->price }}</td>
-                                        <td>{{ $Product->qty }}</td>
+                                        <td>{{ $Product->quantity }}</td>
                                         <td>
                                         <a href="/product/edit/{{ $Product->id }}" class="btn btn-sm btn-primary">Edit</a>
                                         <a href="/product/delete/{{ $Product->id }}" class="btn btn-sm btn-danger">Delete</a>
